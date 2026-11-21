@@ -33,5 +33,8 @@
   "strapi": {
     "uuid": "5d6b1862-4c71-4ed7-b73f-a144ad4bb875",
     "installId": "d8ce651b09144fc128244d100e09827655bec66324e284497232d8f0e8c1a815"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
   }
 }
