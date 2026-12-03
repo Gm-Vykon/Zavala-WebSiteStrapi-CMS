@@ -13,13 +13,47 @@
     "description": {
       "type": "text"
     },
-    "telephone": {
-      "type": "integer"
+    "phone": {
+      "type": "string"
     },
     "button": {
       "type": "component",
       "component": "shared.button",
       "repeatable": true
+    },
+    "isBackgroundImage": {
+      "type": "boolean",
+      "default": false
+    },
+    "backgroundImage": {
+      "type": "media",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isBackgroundImage"
+            },
+            true
+          ]
+        }
+      },
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "backgroundColor": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isBackgroundImage"
+            },
+            false
+          ]
+        }
+      }
     }
   },
   "config": {}

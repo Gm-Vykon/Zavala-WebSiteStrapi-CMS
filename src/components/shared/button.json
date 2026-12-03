@@ -29,10 +29,10 @@
       "type": "customField",
       "customField": "plugin::strapi-lucide-icons.icon"
     },
-    "iconText": {
+    "colorText": {
       "type": "string"
     },
-    "colorText": {
+    "backgroundColor": {
       "type": "string"
     }
   }

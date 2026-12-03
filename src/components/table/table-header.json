@@ -7,9 +7,6 @@
   "attributes": {
     "lable": {
       "type": "string"
-    },
-    "key": {
-      "type": "string"
     }
   },
   "config": {}

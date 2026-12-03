@@ -11,6 +11,10 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
     "title": {
       "type": "string",
       "required": true
@@ -26,6 +30,9 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "order": {
+      "type": "integer"
     }
   }
 }

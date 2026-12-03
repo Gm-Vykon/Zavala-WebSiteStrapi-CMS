@@ -7,9 +7,13 @@ export interface BannerBannerCotizar extends Struct.ComponentSchema {
     icon: 'monitor';
   };
   attributes: {
+    backgroundColor: Schema.Attribute.String;
+    backgroundImage: Schema.Attribute.Media<'images'>;
     button: Schema.Attribute.Component<'shared.button', true>;
     description: Schema.Attribute.Text;
-    telephone: Schema.Attribute.Integer;
+    isBackgroundImage: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    phone: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -164,6 +168,7 @@ export interface SectionsHeroSections extends Struct.ComponentSchema {
   attributes: {
     BreadCrumbs: Schema.Attribute.Component<'common.link', true>;
     button: Schema.Attribute.Component<'shared.button', true>;
+    height: Schema.Attribute.Integer;
     image: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.Component<'shared.heading', false>;
   };
@@ -286,10 +291,10 @@ export interface SharedButton extends Struct.ComponentSchema {
     displayName: 'Button';
   };
   attributes: {
+    backgroundColor: Schema.Attribute.String;
     colorText: Schema.Attribute.String;
     icon: Schema.Attribute.String &
       Schema.Attribute.CustomField<'plugin::strapi-lucide-icons.icon'>;
-    iconText: Schema.Attribute.String;
     Label: Schema.Attribute.String & Schema.Attribute.Required;
     Primary: Schema.Attribute.Boolean & Schema.Attribute.Required;
     Target: Schema.Attribute.Enumeration<['samePage', 'newPage']> &
@@ -374,6 +379,8 @@ export interface SharedHeading extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     label: Schema.Attribute.String & Schema.Attribute.Required;
+    labelRed: Schema.Attribute.String;
+    titleRed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
 }
 
@@ -483,7 +490,6 @@ export interface TableTableHeader extends Struct.ComponentSchema {
     displayName: 'table-header';
   };
   attributes: {
-    key: Schema.Attribute.String;
     lable: Schema.Attribute.String;
   };
 }

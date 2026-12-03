@@ -9,6 +9,23 @@
       "type": "string",
       "required": true
     },
+    "titleRed": {
+      "type": "boolean",
+      "default": false
+    },
+    "labelRed": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "titleRed"
+            },
+            true
+          ]
+        }
+      }
+    },
     "description": {
       "type": "text"
     }

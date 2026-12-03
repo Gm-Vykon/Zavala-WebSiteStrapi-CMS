@@ -11,6 +11,9 @@
       "component": "shared.heading",
       "repeatable": false
     },
+    "height": {
+      "type": "integer"
+    },
     "image": {
       "type": "media",
       "multiple": false,
