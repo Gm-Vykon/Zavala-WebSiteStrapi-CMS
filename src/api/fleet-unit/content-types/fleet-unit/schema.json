@@ -31,10 +31,10 @@
       "type": "enumeration",
       "required": true,
       "enum": [
-        "Lowboy / cama baja",
-        "Plataforma",
-        "Plataforma extensible",
-        "Modular multiejes"
+        "LOWBOY / CAMA BAJA",
+        "PLATAFORMA",
+        "PLATAFORMA EXTENSIBLE",
+        "MODULAR MULTIEJES"
       ]
     },
     "features": {

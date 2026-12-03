@@ -597,10 +597,10 @@ export interface ApiFleetUnitFleetUnit extends Struct.CollectionTypeSchema {
     features: Schema.Attribute.Component<'shared.feature', true>;
     fleetType: Schema.Attribute.Enumeration<
       [
-        'Lowboy / cama baja',
-        'Plataforma',
-        'Plataforma extensible',
-        'Modular multiejes',
+        'LOWBOY / CAMA BAJA',
+        'PLATAFORMA',
+        'PLATAFORMA EXTENSIBLE',
+        'MODULAR MULTIEJES',
       ]
     > &
       Schema.Attribute.Required;
