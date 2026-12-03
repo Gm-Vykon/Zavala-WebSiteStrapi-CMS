@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fleet_units",
+  "info": {
+    "singularName": "fleet-unit",
+    "pluralName": "fleet-units",
+    "displayName": "Fleet Unit"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isActive": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "fleetType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Lowboy / cama baja",
+        "Plataforma",
+        "Plataforma extensible",
+        "Modular multiejes"
+      ]
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.feature",
+      "repeatable": true
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  }
+}

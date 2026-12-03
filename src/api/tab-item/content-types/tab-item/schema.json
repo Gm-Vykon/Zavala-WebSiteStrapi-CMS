@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tab_items",
+  "info": {
+    "singularName": "tab-item",
+    "pluralName": "tab-items",
+    "displayName": "Tab Item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "content": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.gallery-section",
+        "table.table",
+        "sections.card-flotilla"
+      ]
+    }
+  }
+}

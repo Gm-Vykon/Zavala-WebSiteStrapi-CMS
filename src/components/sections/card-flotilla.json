@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_card_flotillas",
+  "info": {
+    "displayName": "FleetSection",
+    "icon": "car"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "fleet_units": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::fleet-unit.fleet-unit"
+    }
+  },
+  "config": {}
+}

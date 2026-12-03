@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_access_port_sections",
+  "info": {
+    "displayName": "AccessPortSection",
+    "icon": "puzzle"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "access_ports": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::access-port.access-port"
+    }
+  },
+  "config": {}
+}

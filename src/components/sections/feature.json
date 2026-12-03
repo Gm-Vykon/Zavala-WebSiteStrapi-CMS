@@ -10,12 +10,11 @@
     },
     "description": {
       "type": "text",
-      "required": true
+      "required": false
     },
     "icon": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": ["images"]
+      "type": "customField",
+      "customField": "plugin::strapi-lucide-icons.icon"
     }
   }
 }

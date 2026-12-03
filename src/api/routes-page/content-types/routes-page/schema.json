@@ -1,4 +1,85 @@
 {
-  "kind": "singleType", "info": { "singularName": "routes-page", "pluralName": "routes-pages", "displayName": "Routes Page" }, "options": { "draftAndPublish": true },
-  "attributes": { "heroTitle": { "type": "string", "required": true }, "heroDescription": { "type": "text" }, "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] }, "operationsTitle": { "type": "string" }, "operationsDescription": { "type": "text" }, "mapImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] }, "portsTitle": { "type": "string" }, "basesTitle": { "type": "string" }, "corridorsTitle": { "type": "string" }, "corridorsDescription": { "type": "text" }, "ctaTitle": { "type": "string" }, "ctaDescription": { "type": "text" }, "ctaButton": { "type": "component", "component": "shared.button" } }
+  "kind": "singleType",
+  "collectionName": "routes-page",
+  "info": {
+    "singularName": "routes-page",
+    "pluralName": "routes-pages",
+    "displayName": "Routes Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitle": {
+      "type": "string",
+      "required": true
+    },
+    "heroDescription": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "operationsTitle": {
+      "type": "string"
+    },
+    "operationsDescription": {
+      "type": "text"
+    },
+    "featuresRoutes": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "featuresBase": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "mapImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "featuresPortsTitle": {
+      "type": "string"
+    },
+    "FeaturesBasesTitle": {
+      "type": "string"
+    },
+    "AccessPortTitle": {
+      "type": "string"
+    },
+    "AccessPortDescription": {
+      "type": "text"
+    },
+    "CardPorts": {
+      "type": "component",
+      "component": "sections.card-ports",
+      "repeatable": true
+    },
+    "corridorsTitle": {
+      "type": "string"
+    },
+    "corridorsDescription": {
+      "type": "text"
+    },
+    "ctaTitle": {
+      "type": "string"
+    },
+    "ctaDescription": {
+      "type": "text"
+    },
+    "ctaButton": {
+      "type": "component",
+      "component": "shared.button"
+    }
+  }
 }

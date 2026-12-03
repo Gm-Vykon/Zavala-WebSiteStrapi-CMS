@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_banner_banner_cotizars",
+  "info": {
+    "displayName": "bannerCotizar",
+    "icon": "monitor"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "telephone": {
+      "type": "integer"
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -4,22 +4,36 @@
     "displayName": "Button"
   },
   "attributes": {
-    "label": {
+    "Label": {
       "type": "string",
       "required": true
     },
-    "url": {
+    "Url": {
       "type": "string",
       "required": true
     },
-    "variant": {
-      "type": "enumeration",
-      "enum": ["primary", "secondary"],
-      "default": "primary"
-    },
-    "openInNewTab": {
+    "Primary": {
       "type": "boolean",
-      "default": false
+      "required": true
+    },
+    "Target": {
+      "type": "enumeration",
+      "required": true,
+      "default": "samePage",
+      "enum": [
+        "samePage",
+        "newPage"
+      ]
+    },
+    "icon": {
+      "type": "customField",
+      "customField": "plugin::strapi-lucide-icons.icon"
+    },
+    "iconText": {
+      "type": "string"
+    },
+    "colorText": {
+      "type": "string"
     }
   }
 }

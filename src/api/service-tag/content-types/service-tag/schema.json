@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "service_tags",
+  "info": {
+    "singularName": "service-tag",
+    "pluralName": "service-tags",
+    "displayName": "ServiceTag"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "typeService": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Lowboy / Cama baja",
+        "Plataformas",
+        "Plataformas extensibles",
+        "Carga sobredimensionada",
+        "Proyectos especiales"
+      ]
+    }
+  }
+}

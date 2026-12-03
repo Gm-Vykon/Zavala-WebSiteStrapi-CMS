@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_sections_gallery_sections",
+  "info": {
+    "displayName": "GallerySection",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "gallery_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::gallery-item.gallery-item"
+    }
+  },
+  "config": {}
+}

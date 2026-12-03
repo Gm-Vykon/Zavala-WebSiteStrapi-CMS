@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_sections_map_sections",
+  "info": {
+    "displayName": "MapSection",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "imageMap": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "mapPosition": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "Locations": {
+      "type": "component",
+      "component": "sections.routes-section",
+      "repeatable": true
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_industry_sections",
+  "info": {
+    "displayName": "IndustrySection",
+    "icon": "gate"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "industries": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::industry.industry"
+    }
+  },
+  "config": {}
+}

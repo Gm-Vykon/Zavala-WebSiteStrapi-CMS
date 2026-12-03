@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_features",
+  "info": {
+    "displayName": "Specifications",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "order": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "value": {
+      "type": "decimal"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "m",
+        "t"
+      ]
+    }
+  },
+  "config": {}
+}

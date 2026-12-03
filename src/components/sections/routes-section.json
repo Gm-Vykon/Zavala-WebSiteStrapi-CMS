@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_routes_sections",
+  "info": {
+    "displayName": "locations",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "operational_locations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::operational-location.operational-location"
+    }
+  },
+  "config": {}
+}

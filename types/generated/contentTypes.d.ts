@@ -443,6 +443,41 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAccessPortAccessPort extends Struct.CollectionTypeSchema {
+  collectionName: 'access_ports';
+  info: {
+    displayName: 'Access Port';
+    pluralName: 'access-ports';
+    singularName: 'access-port';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'shared.button', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    features: Schema.Attribute.Component<'sections.feature', true>;
+    icon: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'plugin::strapi-lucide-icons.icon'>;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::access-port.access-port'
+    > &
+      Schema.Attribute.Private;
+    municipality: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    state: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCorridorCorridor extends Struct.CollectionTypeSchema {
   collectionName: 'corridors';
   info: {
@@ -454,10 +489,7 @@ export interface ApiCorridorCorridor extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    buttonLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Cotizar esta ruta'>;
-    buttonUrl: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'/contacto'>;
+    button: Schema.Attribute.Component<'shared.button', false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -476,6 +508,41 @@ export interface ApiCorridorCorridor extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiEquipmentForSaleEquipmentForSale
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'equipment_for_sales';
+  info: {
+    displayName: 'Equipment for sale';
+    pluralName: 'equipment-for-sales';
+    singularName: 'equipment-for-sale';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    imagesEquipment: Schema.Attribute.Media<'images', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::equipment-for-sale.equipment-for-sale'
+    > &
+      Schema.Attribute.Private;
+    make: Schema.Attribute.String;
+    model: Schema.Attribute.String;
+    name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    reference: Schema.Attribute.String;
+    type: Schema.Attribute.Enumeration<['Tractocami\u00F3n']>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    year: Schema.Attribute.Integer;
   };
 }
 
@@ -506,6 +573,49 @@ export interface ApiFleetPageFleetPage extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiFleetUnitFleetUnit extends Struct.CollectionTypeSchema {
+  collectionName: 'fleet_units';
+  info: {
+    displayName: 'Fleet Unit';
+    pluralName: 'fleet-units';
+    singularName: 'fleet-unit';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'shared.button', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    features: Schema.Attribute.Component<'shared.feature', true>;
+    fleetType: Schema.Attribute.Enumeration<
+      [
+        'Lowboy / cama baja',
+        'Plataforma',
+        'Plataforma extensible',
+        'Modular multiejes',
+      ]
+    > &
+      Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    isActive: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::fleet-unit.fleet-unit'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -600,17 +710,25 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     ctaDescription: Schema.Attribute.Text;
     ctaTitle: Schema.Attribute.String;
     featuredServices: Schema.Attribute.Relation<
-      'manyToMany',
+      'oneToMany',
       'api::service.service'
     >;
+    featuresBase: Schema.Attribute.Component<'sections.feature', true>;
+    featuresRoutes: Schema.Attribute.Component<'sections.feature', true>;
     fleetButton: Schema.Attribute.Component<'shared.button', false>;
+    fleetCard: Schema.Attribute.Component<'sections.card-flotilla', true>;
     fleetTitle: Schema.Attribute.String;
+    gallery_items: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::gallery-item.gallery-item'
+    >;
     galleryTitle: Schema.Attribute.String;
     heroDescription: Schema.Attribute.Text;
     heroImage: Schema.Attribute.Media<'images'>;
     heroPrimaryButton: Schema.Attribute.Component<'shared.button', false>;
     heroSecondaryButton: Schema.Attribute.Component<'shared.button', false>;
     heroTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    heroTitleRed: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -629,6 +747,36 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     whatsappButton: Schema.Attribute.Component<'shared.button', false>;
+  };
+}
+
+export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
+  collectionName: 'industries';
+  info: {
+    displayName: 'Industry';
+    pluralName: 'industries';
+    singularName: 'industry';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::industry.industry'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -660,6 +808,87 @@ export interface ApiOperationalBaseOperationalBase
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     publishedAt: Schema.Attribute.DateTime;
     state: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiOperationalLocationOperationalLocation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'operstional_locations';
+  info: {
+    displayName: 'OperationalLocation';
+    pluralName: 'operational-locations';
+    singularName: 'operational-location';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    icon: Schema.Attribute.String &
+      Schema.Attribute.CustomField<'plugin::strapi-lucide-icons.icon'>;
+    internalName: Schema.Attribute.String & Schema.Attribute.Required;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::operational-location.operational-location'
+    > &
+      Schema.Attribute.Private;
+    municipality: Schema.Attribute.String & Schema.Attribute.Required;
+    order: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    state: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<['operationalBase', 'port']> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPagePage extends Struct.CollectionTypeSchema {
+  collectionName: 'pages';
+  info: {
+    displayName: 'Page';
+    pluralName: 'pages';
+    singularName: 'page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.DynamicZone<
+      [
+        'sections.hero-sections',
+        'sections.card-button-services',
+        'sections.gallery-section',
+        'sections.map-section',
+        'sections.card-flotilla',
+        'banner.banner-cotizar',
+        'sections.access-port-section',
+        'sections.corridor-section',
+        'sections.industry-section',
+        'sections.tab-section',
+        'sections.title-section',
+        'sections.related-section',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::page.page'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -707,7 +936,9 @@ export interface ApiRoutesPageRoutesPage extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    basesTitle: Schema.Attribute.String;
+    AccessPortDescription: Schema.Attribute.Text;
+    AccessPortTitle: Schema.Attribute.String;
+    CardPorts: Schema.Attribute.Component<'sections.card-ports', true>;
     corridorsDescription: Schema.Attribute.Text;
     corridorsTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
@@ -716,6 +947,10 @@ export interface ApiRoutesPageRoutesPage extends Struct.SingleTypeSchema {
     ctaButton: Schema.Attribute.Component<'shared.button', false>;
     ctaDescription: Schema.Attribute.Text;
     ctaTitle: Schema.Attribute.String;
+    featuresBase: Schema.Attribute.Component<'sections.feature', true>;
+    FeaturesBasesTitle: Schema.Attribute.String;
+    featuresPortsTitle: Schema.Attribute.String;
+    featuresRoutes: Schema.Attribute.Component<'sections.feature', true>;
     heroDescription: Schema.Attribute.Text;
     heroImage: Schema.Attribute.Media<'images'>;
     heroTitle: Schema.Attribute.String & Schema.Attribute.Required;
@@ -728,8 +963,113 @@ export interface ApiRoutesPageRoutesPage extends Struct.SingleTypeSchema {
     mapImage: Schema.Attribute.Media<'images'>;
     operationsDescription: Schema.Attribute.Text;
     operationsTitle: Schema.Attribute.String;
-    portsTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiServiceFeatureServiceFeature
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'service_features';
+  info: {
+    displayName: 'ServiceFeature';
+    pluralName: 'service-features';
+    singularName: 'service-feature';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    iconImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-feature.service-feature'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiServiceTagServiceTag extends Struct.CollectionTypeSchema {
+  collectionName: 'service_tags';
+  info: {
+    displayName: 'ServiceTag';
+    pluralName: 'service-tags';
+    singularName: 'service-tag';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-tag.service-tag'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    typeService: Schema.Attribute.Enumeration<
+      [
+        'Lowboy / Cama baja',
+        'Plataformas',
+        'Plataformas extensibles',
+        'Carga sobredimensionada',
+        'Proyectos especiales',
+      ]
+    > &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiServiceVykonServiceVykon
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'service_vykons';
+  info: {
+    displayName: 'ServiceVykon';
+    pluralName: 'service-vykons';
+    singularName: 'service-vykon';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'shared.button', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    isActive: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-vykon.service-vykon'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.Integer & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    tags: Schema.Attribute.Component<'shared.tag', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -802,6 +1142,95 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
       true
     >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiServicesVykonServicesVykon extends Struct.SingleTypeSchema {
+  collectionName: 'services_vykons';
+  info: {
+    displayName: 'services-vykon';
+    pluralName: 'services-vykons';
+    singularName: 'services-vykon';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    heroDescription: Schema.Attribute.Text;
+    heroImage: Schema.Attribute.Media<'images', true>;
+    heroTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::services-vykon.services-vykon'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    ServicesVykonDescription: Schema.Attribute.Text;
+    ServicesVykonTitle: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTabItemTabItem extends Struct.CollectionTypeSchema {
+  collectionName: 'tab_items';
+  info: {
+    displayName: 'Tab Item';
+    pluralName: 'tab-items';
+    singularName: 'tab-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.DynamicZone<
+      ['sections.gallery-section', 'table.table', 'sections.card-flotilla']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::tab-item.tab-item'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTestTest extends Struct.SingleTypeSchema {
+  collectionName: 'tests';
+  info: {
+    displayName: 'Test';
+    pluralName: 'tests';
+    singularName: 'test';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Lectura: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::test.test'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1319,15 +1748,27 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::access-port.access-port': ApiAccessPortAccessPort;
       'api::corridor.corridor': ApiCorridorCorridor;
+      'api::equipment-for-sale.equipment-for-sale': ApiEquipmentForSaleEquipmentForSale;
       'api::fleet-page.fleet-page': ApiFleetPageFleetPage;
+      'api::fleet-unit.fleet-unit': ApiFleetUnitFleetUnit;
       'api::gallery-item.gallery-item': ApiGalleryItemGalleryItem;
       'api::global-settings.global-settings': ApiGlobalSettingsGlobalSettings;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::industry.industry': ApiIndustryIndustry;
       'api::operational-base.operational-base': ApiOperationalBaseOperationalBase;
+      'api::operational-location.operational-location': ApiOperationalLocationOperationalLocation;
+      'api::page.page': ApiPagePage;
       'api::port.port': ApiPortPort;
       'api::routes-page.routes-page': ApiRoutesPageRoutesPage;
+      'api::service-feature.service-feature': ApiServiceFeatureServiceFeature;
+      'api::service-tag.service-tag': ApiServiceTagServiceTag;
+      'api::service-vykon.service-vykon': ApiServiceVykonServiceVykon;
       'api::service.service': ApiServiceService;
+      'api::services-vykon.services-vykon': ApiServicesVykonServicesVykon;
+      'api::tab-item.tab-item': ApiTabItemTabItem;
+      'api::test.test': ApiTestTest;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "equipment_for_sales",
+  "info": {
+    "singularName": "equipment-for-sale",
+    "pluralName": "equipment-for-sales",
+    "displayName": "Equipment for sale"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "make": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Tractocamión"
+      ]
+    },
+    "reference": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "imagesEquipment": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

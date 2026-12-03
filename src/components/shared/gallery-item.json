@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_gallery_items",
+  "info": {
+    "displayName": "GalleryItem",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "GalleryImages": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "order": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

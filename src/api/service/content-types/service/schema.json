@@ -69,27 +69,27 @@
     },
     "availability": {
       "type": "enumeration",
+      "default": "available",
       "enum": [
         "available",
         "busy",
         "maintenance"
-      ],
-      "default": "available"
+      ]
     },
     "attributes": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.attribute"
+      "component": "shared.attribute",
+      "repeatable": true
     },
     "cardHighlights": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.card-highlight"
+      "component": "shared.card-highlight",
+      "repeatable": true
     },
     "technicalAttributes": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.technical-attribute"
+      "component": "shared.technical-attribute",
+      "repeatable": true
     },
     "heroImage": {
       "type": "media",
@@ -100,8 +100,8 @@
     },
     "tags": {
       "type": "component",
-      "repeatable": true,
-      "component": "shared.tag"
+      "component": "shared.tag",
+      "repeatable": true
     },
     "gallery": {
       "type": "media",
@@ -112,13 +112,13 @@
     },
     "features": {
       "type": "component",
-      "repeatable": true,
-      "component": "sections.feature"
+      "component": "sections.feature",
+      "repeatable": true
     },
     "configurations": {
       "type": "component",
-      "repeatable": true,
-      "component": "sections.configuration"
+      "component": "sections.configuration",
+      "repeatable": true
     },
     "relatedServices": {
       "type": "relation",

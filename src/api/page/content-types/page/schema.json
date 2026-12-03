@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid"
+    },
+    "description": {
+      "type": "text"
+    },
+    "content": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero-sections",
+        "sections.card-button-services",
+        "sections.gallery-section",
+        "sections.map-section",
+        "sections.card-flotilla",
+        "banner.banner-cotizar",
+        "sections.access-port-section",
+        "sections.corridor-section",
+        "sections.industry-section",
+        "sections.tab-section",
+        "sections.title-section",
+        "sections.related-section"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

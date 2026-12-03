@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_sections_title_sections",
+  "info": {
+    "displayName": "TitleSection",
+    "icon": "pencil"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "service_tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-tag.service-tag"
+    },
+    "IsFeatures": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "service_features": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-feature.service-feature",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "IsFeatures"
+            },
+            true
+          ]
+        }
+      }
+    }
+  },
+  "config": {}
+}

@@ -1,13 +1,117 @@
 {
-  "kind": "singleType", "info": { "singularName": "homepage", "pluralName": "homepages", "displayName": "Homepage" },
-  "options": { "draftAndPublish": true },
+  "kind": "singleType",
+  "collectionName": "homepage",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
   "attributes": {
-    "heroTitle": { "type": "string", "required": true }, "heroDescription": { "type": "text" }, "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "heroPrimaryButton": { "type": "component", "component": "shared.button" }, "heroSecondaryButton": { "type": "component", "component": "shared.button" },
-    "servicesTitle": { "type": "string" }, "servicesDescription": { "type": "text" }, "servicesButton": { "type": "component", "component": "shared.button" },
-    "featuredServices": { "type": "relation", "relation": "manyToMany", "target": "api::service.service" },
-    "routesTitle": { "type": "string" }, "routesDescription": { "type": "text" }, "routesMapImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] }, "routesButton": { "type": "component", "component": "shared.button" },
-    "fleetTitle": { "type": "string" }, "fleetButton": { "type": "component", "component": "shared.button" }, "galleryTitle": { "type": "string" },
-    "ctaTitle": { "type": "string" }, "ctaDescription": { "type": "text" }, "ctaButton": { "type": "component", "component": "shared.button" }, "whatsappButton": { "type": "component", "component": "shared.button" }
+    "heroTitle": {
+      "type": "string",
+      "required": true
+    },
+    "heroTitleRed": {
+      "type": "string"
+    },
+    "heroDescription": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroPrimaryButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "heroSecondaryButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "servicesTitle": {
+      "type": "string"
+    },
+    "servicesDescription": {
+      "type": "text"
+    },
+    "servicesButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "featuredServices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "routesTitle": {
+      "type": "string"
+    },
+    "routesDescription": {
+      "type": "text"
+    },
+    "routesMapImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "routesButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "fleetTitle": {
+      "type": "string"
+    },
+    "fleetButton": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    },
+    "fleetCard": {
+      "type": "component",
+      "component": "sections.card-flotilla",
+      "repeatable": true
+    },
+    "galleryTitle": {
+      "type": "string"
+    },
+    "ctaTitle": {
+      "type": "string"
+    },
+    "ctaDescription": {
+      "type": "text"
+    },
+    "ctaButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "whatsappButton": {
+      "type": "component",
+      "component": "shared.button"
+    },
+    "featuresRoutes": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "featuresBase": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "gallery_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::gallery-item.gallery-item"
+    }
   }
 }

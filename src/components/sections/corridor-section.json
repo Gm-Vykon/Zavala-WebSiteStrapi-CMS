@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_corridor_sections",
+  "info": {
+    "displayName": "CorridorSection",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "corridors": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::corridor.corridor"
+    }
+  },
+  "config": {}
+}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_tab_sections",
+  "info": {
+    "displayName": "TabSection",
+    "icon": "command"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "tab_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tab-item.tab-item"
+    }
+  },
+  "config": {}
+}

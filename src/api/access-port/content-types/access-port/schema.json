@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "access_ports",
+  "info": {
+    "singularName": "access-port",
+    "pluralName": "access-ports",
+    "displayName": "Access Port"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isActive": {
+      "type": "boolean",
+      "required": false,
+      "default": true
+    },
+    "state": {
+      "type": "string",
+      "required": true
+    },
+    "municipality": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "customField",
+      "customField": "plugin::strapi-lucide-icons.icon"
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.feature",
+      "repeatable": true
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  }
+}

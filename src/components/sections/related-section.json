@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_related_sections",
+  "info": {
+    "displayName": "RelatedSection",
+    "icon": "heart"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "service_vykons": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-vykon.service-vykon"
+    }
+  },
+  "config": {}
+}

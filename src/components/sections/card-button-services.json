@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_card_button_services",
+  "info": {
+    "displayName": "ServicesSection",
+    "icon": "dashboard"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    },
+    "service_vykons": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-vykon.service-vykon"
+    }
+  },
+  "config": {}
+}

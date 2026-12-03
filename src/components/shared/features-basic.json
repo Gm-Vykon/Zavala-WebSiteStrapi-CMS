@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_features_basics",
+  "info": {
+    "displayName": "featuresBasic",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "customField",
+      "customField": "plugin::strapi-lucide-icons.icon"
+    }
+  },
+  "config": {}
+}
