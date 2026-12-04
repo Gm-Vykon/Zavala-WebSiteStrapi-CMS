@@ -27,6 +27,16 @@
     },
     "icon": {
       "type": "customField",
+      "conditions": {
+        "visible": {
+          "!=": [
+            {
+              "var": "isIconImage"
+            },
+            true
+          ]
+        }
+      },
       "customField": "plugin::strapi-lucide-icons.icon"
     },
     "colorText": {
@@ -34,6 +44,44 @@
     },
     "backgroundColor": {
       "type": "string"
+    },
+    "isBorder": {
+      "type": "boolean",
+      "default": false
+    },
+    "borderColor": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isBorder"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "isIconImage": {
+      "type": "boolean",
+      "default": false
+    },
+    "iconImage": {
+      "type": "media",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isIconImage"
+            },
+            true
+          ]
+        }
+      },
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

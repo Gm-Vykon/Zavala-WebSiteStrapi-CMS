@@ -130,6 +130,22 @@ export interface SectionsCorridorSection extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsEquipmentSection extends Struct.ComponentSchema {
+  collectionName: 'components_sections_equipment_sections';
+  info: {
+    displayName: 'EquipmentSection';
+    icon: 'shoppingCart';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    equipment_for_sales: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::equipment-for-sale.equipment-for-sale'
+    >;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsFeature extends Struct.ComponentSchema {
   collectionName: 'components_sections_features';
   info: {
@@ -155,7 +171,7 @@ export interface SectionsGallerySection extends Struct.ComponentSchema {
       'oneToMany',
       'api::gallery-item.gallery-item'
     >;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -292,9 +308,13 @@ export interface SharedButton extends Struct.ComponentSchema {
   };
   attributes: {
     backgroundColor: Schema.Attribute.String;
+    borderColor: Schema.Attribute.String;
     colorText: Schema.Attribute.String;
     icon: Schema.Attribute.String &
       Schema.Attribute.CustomField<'plugin::strapi-lucide-icons.icon'>;
+    iconImage: Schema.Attribute.Media<'images'>;
+    isBorder: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    isIconImage: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     Label: Schema.Attribute.String & Schema.Attribute.Required;
     Primary: Schema.Attribute.Boolean & Schema.Attribute.Required;
     Target: Schema.Attribute.Enumeration<['samePage', 'newPage']> &
@@ -517,6 +537,7 @@ declare module '@strapi/strapi' {
       'sections.card-ports': SectionsCardPorts;
       'sections.configuration': SectionsConfiguration;
       'sections.corridor-section': SectionsCorridorSection;
+      'sections.equipment-section': SectionsEquipmentSection;
       'sections.feature': SectionsFeature;
       'sections.gallery-section': SectionsGallerySection;
       'sections.hero-sections': SectionsHeroSections;

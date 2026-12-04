@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_equipment_sections",
+  "info": {
+    "displayName": "EquipmentSection",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "equipment_for_sales": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::equipment-for-sale.equipment-for-sale"
+    }
+  },
+  "config": {}
+}

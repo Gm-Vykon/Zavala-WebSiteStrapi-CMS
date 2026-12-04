@@ -579,6 +579,38 @@ export interface ApiFleetPageFleetPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiFleetTagFleetTag extends Struct.CollectionTypeSchema {
+  collectionName: 'fleet_tags';
+  info: {
+    displayName: 'FleetTag';
+    pluralName: 'fleet-tags';
+    singularName: 'fleet-tag';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.String;
+    borderColor: Schema.Attribute.String;
+    colorText: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    isBorder: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::fleet-tag.fleet-tag'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiFleetUnitFleetUnit extends Struct.CollectionTypeSchema {
   collectionName: 'fleet_units';
   info: {
@@ -595,6 +627,10 @@ export interface ApiFleetUnitFleetUnit extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     features: Schema.Attribute.Component<'shared.feature', true>;
+    fleet_tag: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::fleet-tag.fleet-tag'
+    >;
     fleetType: Schema.Attribute.Enumeration<
       [
         'LOWBOY / CAMA BAJA',
@@ -876,6 +912,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.tab-section',
         'sections.title-section',
         'sections.related-section',
+        'sections.equipment-section',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -1754,6 +1791,7 @@ declare module '@strapi/strapi' {
       'api::corridor.corridor': ApiCorridorCorridor;
       'api::equipment-for-sale.equipment-for-sale': ApiEquipmentForSaleEquipmentForSale;
       'api::fleet-page.fleet-page': ApiFleetPageFleetPage;
+      'api::fleet-tag.fleet-tag': ApiFleetTagFleetTag;
       'api::fleet-unit.fleet-unit': ApiFleetUnitFleetUnit;
       'api::gallery-item.gallery-item': ApiGalleryItemGalleryItem;
       'api::global-settings.global-settings': ApiGlobalSettingsGlobalSettings;

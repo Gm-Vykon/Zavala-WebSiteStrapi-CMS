@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fleet_tags",
+  "info": {
+    "singularName": "fleet-tag",
+    "pluralName": "fleet-tags",
+    "displayName": "FleetTag"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "backgroundColor": {
+      "type": "string"
+    },
+    "colorText": {
+      "type": "string"
+    },
+    "isBorder": {
+      "type": "boolean",
+      "default": false
+    },
+    "borderColor": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "isBorder"
+            },
+            true
+          ]
+        }
+      }
+    }
+  }
+}

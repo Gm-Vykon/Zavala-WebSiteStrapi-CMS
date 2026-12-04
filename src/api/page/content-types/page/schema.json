@@ -34,7 +34,8 @@
         "sections.industry-section",
         "sections.tab-section",
         "sections.title-section",
-        "sections.related-section"
+        "sections.related-section",
+        "sections.equipment-section"
       ]
     },
     "seo": {
