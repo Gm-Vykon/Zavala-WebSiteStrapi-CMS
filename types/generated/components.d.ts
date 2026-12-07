@@ -30,6 +30,38 @@ export interface CommonLink extends Struct.ComponentSchema {
   };
 }
 
+export interface FormFormField extends Struct.ComponentSchema {
+  collectionName: 'components_form_form_fields';
+  info: {
+    displayName: 'Form-Field';
+  };
+  attributes: {
+    isRequired: Schema.Attribute.Boolean & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    placeholder: Schema.Attribute.String;
+    SelectOptions: Schema.Attribute.Component<'form.select-options', true>;
+    type: Schema.Attribute.Enumeration<
+      ['text', 'email', 'tel', 'textarea', 'select', 'check']
+    > &
+      Schema.Attribute.Required;
+    widthInput: Schema.Attribute.Enumeration<
+      ['w-33', 'w-50', 'w-66', 'w-100']
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface FormSelectOptions extends Struct.ComponentSchema {
+  collectionName: 'components_form_select_options';
+  info: {
+    displayName: 'SelectOptions';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SectionsAccessPortSection extends Struct.ComponentSchema {
   collectionName: 'components_sections_access_port_sections';
   info: {
@@ -156,6 +188,19 @@ export interface SectionsFeature extends Struct.ComponentSchema {
     icon: Schema.Attribute.String &
       Schema.Attribute.CustomField<'plugin::strapi-lucide-icons.icon'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsFormSection extends Struct.ComponentSchema {
+  collectionName: 'components_sections_form_sections';
+  info: {
+    displayName: 'FormSection';
+    icon: 'stack';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    form: Schema.Attribute.Relation<'oneToOne', 'api::form.form'>;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -530,6 +575,8 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'banner.banner-cotizar': BannerBannerCotizar;
       'common.link': CommonLink;
+      'form.form-field': FormFormField;
+      'form.select-options': FormSelectOptions;
       'sections.access-port-section': SectionsAccessPortSection;
       'sections.base-features': SectionsBaseFeatures;
       'sections.card-button-services': SectionsCardButtonServices;
@@ -539,6 +586,7 @@ declare module '@strapi/strapi' {
       'sections.corridor-section': SectionsCorridorSection;
       'sections.equipment-section': SectionsEquipmentSection;
       'sections.feature': SectionsFeature;
+      'sections.form-section': SectionsFormSection;
       'sections.gallery-section': SectionsGallerySection;
       'sections.hero-sections': SectionsHeroSections;
       'sections.industry-section': SectionsIndustrySection;

@@ -1,0 +1,58 @@
+{
+  "collectionName": "components_form_form_fields",
+  "info": {
+    "displayName": "Form-Field"
+  },
+  "options": {},
+  "attributes": {
+    "widthInput": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "w-33",
+        "w-50",
+        "w-66",
+        "w-100"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "isRequired": {
+      "type": "boolean",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "text",
+        "email",
+        "tel",
+        "textarea",
+        "select",
+        "check"
+      ]
+    },
+    "SelectOptions": {
+      "type": "component",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "type"
+            },
+            "select"
+          ]
+        }
+      },
+      "component": "form.select-options",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

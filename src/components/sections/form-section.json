@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_form_sections",
+  "info": {
+    "displayName": "FormSection",
+    "icon": "stack"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "form": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::form.form"
+    }
+  },
+  "config": {}
+}
