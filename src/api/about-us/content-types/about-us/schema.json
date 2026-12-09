@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_uses",
+  "info": {
+    "singularName": "about-us",
+    "pluralName": "about-uses",
+    "displayName": "About Us"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid"
+    },
+    "description": {
+      "type": "text"
+    },
+    "content": {
+      "type": "dynamiczone",
+      "components": [
+        "banner.banner-cotizar",
+        "sections.about-us-section",
+        "banner.banner-flotilla",
+        "sections.proposition-section",
+        "sections.affiliations",
+        "sections.card-button-services",
+        "sections.identity-section"
+      ]
+    }
+  }
+}

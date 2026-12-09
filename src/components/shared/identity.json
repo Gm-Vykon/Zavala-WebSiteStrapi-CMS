@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_identities",
+  "info": {
+    "displayName": "Identity"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.features-basic",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

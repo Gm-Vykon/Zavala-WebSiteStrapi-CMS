@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_affiliations",
+  "info": {
+    "displayName": "Affiliations",
+    "icon": "crown"
+  },
+  "options": {},
+  "attributes": {
+    "titleAffiliations": {
+      "type": "string"
+    },
+    "service_tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-tag.service-tag"
+    },
+    "titleVykon": {
+      "type": "string"
+    },
+    "descriptionVykon": {
+      "type": "text"
+    },
+    "button": {
+      "type": "component",
+      "component": "shared.button",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

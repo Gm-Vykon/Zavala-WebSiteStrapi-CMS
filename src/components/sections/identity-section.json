@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_identity_sections",
+  "info": {
+    "displayName": "IdentitySection",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "Identity": {
+      "type": "component",
+      "component": "shared.identity",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

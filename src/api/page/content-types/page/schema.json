@@ -38,11 +38,6 @@
         "sections.equipment-section",
         "sections.form-section"
       ]
-    },
-    "seo": {
-      "type": "component",
-      "component": "shared.seo",
-      "repeatable": false
     }
   }
 }

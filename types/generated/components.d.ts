@@ -18,6 +18,22 @@ export interface BannerBannerCotizar extends Struct.ComponentSchema {
   };
 }
 
+export interface BannerBannerFlotilla extends Struct.ComponentSchema {
+  collectionName: 'components_banner_banner_flotillas';
+  info: {
+    displayName: 'bannerFlotilla';
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'shared.button', false>;
+    description: Schema.Attribute.Text;
+    service_features: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-feature.service-feature'
+    >;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface CommonLink extends Struct.ComponentSchema {
   collectionName: 'components_common_links';
   info: {
@@ -62,6 +78,23 @@ export interface FormSelectOptions extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsAboutUsSection extends Struct.ComponentSchema {
+  collectionName: 'components_sections_about_us_sections';
+  info: {
+    displayName: 'AboutUsSection';
+    icon: 'pin';
+  };
+  attributes: {
+    Capabilities: Schema.Attribute.Component<
+      'shared.technical-attribute',
+      true
+    >;
+    description: Schema.Attribute.RichText;
+    image: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsAccessPortSection extends Struct.ComponentSchema {
   collectionName: 'components_sections_access_port_sections';
   info: {
@@ -78,18 +111,21 @@ export interface SectionsAccessPortSection extends Struct.ComponentSchema {
   };
 }
 
-export interface SectionsBaseFeatures extends Struct.ComponentSchema {
-  collectionName: 'components_sections_base_features';
+export interface SectionsAffiliations extends Struct.ComponentSchema {
+  collectionName: 'components_sections_affiliations';
   info: {
-    displayName: 'BaseFeatures';
-    icon: 'bulletList';
+    displayName: 'Affiliations';
+    icon: 'crown';
   };
   attributes: {
-    operational_bases: Schema.Attribute.Relation<
+    button: Schema.Attribute.Component<'shared.button', false>;
+    descriptionVykon: Schema.Attribute.Text;
+    service_tags: Schema.Attribute.Relation<
       'oneToMany',
-      'api::operational-base.operational-base'
+      'api::service-tag.service-tag'
     >;
-    title: Schema.Attribute.String;
+    titleAffiliations: Schema.Attribute.String;
+    titleVykon: Schema.Attribute.String;
   };
 }
 
@@ -102,6 +138,8 @@ export interface SectionsCardButtonServices extends Struct.ComponentSchema {
   attributes: {
     button: Schema.Attribute.Component<'shared.button', false>;
     description: Schema.Attribute.Text;
+    descriptionWarning: Schema.Attribute.String;
+    features: Schema.Attribute.Component<'shared.features-basic', true>;
     service_vykons: Schema.Attribute.Relation<
       'oneToMany',
       'api::service-vykon.service-vykon'
@@ -122,18 +160,6 @@ export interface SectionsCardFlotilla extends Struct.ComponentSchema {
       'oneToMany',
       'api::fleet-unit.fleet-unit'
     >;
-    title: Schema.Attribute.String;
-  };
-}
-
-export interface SectionsCardPorts extends Struct.ComponentSchema {
-  collectionName: 'components_sections_card_ports';
-  info: {
-    displayName: 'PortFeatures';
-    icon: 'bulletList';
-  };
-  attributes: {
-    ports: Schema.Attribute.Relation<'oneToMany', 'api::port.port'>;
     title: Schema.Attribute.String;
   };
 }
@@ -235,6 +261,18 @@ export interface SectionsHeroSections extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsIdentitySection extends Struct.ComponentSchema {
+  collectionName: 'components_sections_identity_sections';
+  info: {
+    displayName: 'IdentitySection';
+    icon: 'file';
+  };
+  attributes: {
+    Identity: Schema.Attribute.Component<'shared.identity', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsIndustrySection extends Struct.ComponentSchema {
   collectionName: 'components_sections_industry_sections';
   info: {
@@ -265,6 +303,29 @@ export interface SectionsMapSection extends Struct.ComponentSchema {
     mapPosition: Schema.Attribute.Enumeration<['left', 'right']> &
       Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsPropositionSection extends Struct.ComponentSchema {
+  collectionName: 'components_sections_proposition_sections';
+  info: {
+    displayName: 'PropositionSection';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.String;
+    descriptionProyects: Schema.Attribute.Text;
+    descriptionTags: Schema.Attribute.Text;
+    service_features: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-feature.service-feature'
+    >;
+    service_tags: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-tag.service-tag'
+    >;
+    title: Schema.Attribute.String;
+    titleProyects: Schema.Attribute.String;
   };
 }
 
@@ -329,6 +390,21 @@ export interface SectionsTitleSection extends Struct.ComponentSchema {
       'api::service-tag.service-tag'
     >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedAddress extends Struct.ComponentSchema {
+  collectionName: 'components_shared_addresses';
+  info: {
+    displayName: 'Address';
+    icon: 'earth';
+  };
+  attributes: {
+    addressCountry: Schema.Attribute.String;
+    addressLocality: Schema.Attribute.Text;
+    addressRegion: Schema.Attribute.Text;
+    postalCode: Schema.Attribute.String;
+    streetAddress: Schema.Attribute.Text;
   };
 }
 
@@ -449,6 +525,18 @@ export interface SharedHeading extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedIdentity extends Struct.ComponentSchema {
+  collectionName: 'components_shared_identities';
+  info: {
+    displayName: 'Identity';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    features: Schema.Attribute.Component<'shared.features-basic', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface SharedMetaSocial extends Struct.ComponentSchema {
   collectionName: 'components_shared_meta_socials';
   info: {
@@ -498,6 +586,20 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    displayName: 'Social Link';
+    icon: 'thumbUp';
+  };
+  attributes: {
+    platform: Schema.Attribute.Enumeration<
+      ['Facebook', 'Instagram', 'LinkedIn', 'Youtube', 'TikTok', 'X']
+    >;
+    url: Schema.Attribute.String;
+  };
+}
+
 export interface SharedTag extends Struct.ComponentSchema {
   collectionName: 'components_shared_tags';
   info: {
@@ -516,12 +618,12 @@ export interface SharedTechnicalAttribute extends Struct.ComponentSchema {
   collectionName: 'components_shared_technical_attributes';
   info: {
     description: 'Technical data shown in the service detail page';
-    displayName: 'Technical attribute';
+    displayName: 'Our Capabilities';
   };
   attributes: {
-    label: Schema.Attribute.String & Schema.Attribute.Required;
-    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
-    value: Schema.Attribute.String & Schema.Attribute.Required;
+    description: Schema.Attribute.Text;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -574,14 +676,15 @@ declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'banner.banner-cotizar': BannerBannerCotizar;
+      'banner.banner-flotilla': BannerBannerFlotilla;
       'common.link': CommonLink;
       'form.form-field': FormFormField;
       'form.select-options': FormSelectOptions;
+      'sections.about-us-section': SectionsAboutUsSection;
       'sections.access-port-section': SectionsAccessPortSection;
-      'sections.base-features': SectionsBaseFeatures;
+      'sections.affiliations': SectionsAffiliations;
       'sections.card-button-services': SectionsCardButtonServices;
       'sections.card-flotilla': SectionsCardFlotilla;
-      'sections.card-ports': SectionsCardPorts;
       'sections.configuration': SectionsConfiguration;
       'sections.corridor-section': SectionsCorridorSection;
       'sections.equipment-section': SectionsEquipmentSection;
@@ -589,12 +692,15 @@ declare module '@strapi/strapi' {
       'sections.form-section': SectionsFormSection;
       'sections.gallery-section': SectionsGallerySection;
       'sections.hero-sections': SectionsHeroSections;
+      'sections.identity-section': SectionsIdentitySection;
       'sections.industry-section': SectionsIndustrySection;
       'sections.map-section': SectionsMapSection;
+      'sections.proposition-section': SectionsPropositionSection;
       'sections.related-section': SectionsRelatedSection;
       'sections.routes-section': SectionsRoutesSection;
       'sections.tab-section': SectionsTabSection;
       'sections.title-section': SectionsTitleSection;
+      'shared.address': SharedAddress;
       'shared.attribute': SharedAttribute;
       'shared.button': SharedButton;
       'shared.card-highlight': SharedCardHighlight;
@@ -603,9 +709,11 @@ declare module '@strapi/strapi' {
       'shared.gallery': SharedGallery;
       'shared.gallery-item': SharedGalleryItem;
       'shared.heading': SharedHeading;
+      'shared.identity': SharedIdentity;
       'shared.meta-social': SharedMetaSocial;
       'shared.navigation-item': SharedNavigationItem;
       'shared.seo': SharedSeo;
+      'shared.social-link': SharedSocialLink;
       'shared.tag': SharedTag;
       'shared.technical-attribute': SharedTechnicalAttribute;
       'table.table': TableTable;

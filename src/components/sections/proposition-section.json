@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_sections_proposition_sections",
+  "info": {
+    "displayName": "PropositionSection",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "service_features": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-feature.service-feature"
+    },
+    "titleProyects": {
+      "type": "string"
+    },
+    "descriptionProyects": {
+      "type": "text"
+    },
+    "service_tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service-tag.service-tag"
+    },
+    "descriptionTags": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

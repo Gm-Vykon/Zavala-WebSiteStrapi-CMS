@@ -11,6 +11,9 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "internalName": {
+      "type": "string"
+    },
     "isActive": {
       "type": "boolean",
       "default": true

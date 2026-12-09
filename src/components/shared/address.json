@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_addresses",
+  "info": {
+    "displayName": "Address",
+    "icon": "earth"
+  },
+  "options": {},
+  "attributes": {
+    "streetAddress": {
+      "type": "text"
+    },
+    "addressLocality": {
+      "type": "text"
+    },
+    "addressRegion": {
+      "type": "text"
+    },
+    "postalCode": {
+      "type": "string"
+    },
+    "addressCountry": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

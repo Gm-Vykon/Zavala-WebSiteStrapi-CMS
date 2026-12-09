@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_about_us_sections",
+  "info": {
+    "displayName": "AboutUsSection",
+    "icon": "pin"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "Capabilities": {
+      "type": "component",
+      "component": "shared.technical-attribute",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

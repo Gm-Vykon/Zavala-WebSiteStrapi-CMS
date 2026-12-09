@@ -11,6 +11,9 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "internalName": {
+      "type": "string"
+    },
     "title": {
       "type": "string",
       "required": true
@@ -23,7 +26,8 @@
         "Plataformas",
         "Plataformas extensibles",
         "Carga sobredimensionada",
-        "Proyectos especiales"
+        "Proyectos especiales",
+        "Nosotros"
       ]
     }
   }

@@ -21,6 +21,14 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::service-vykon.service-vykon"
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.features-basic",
+      "repeatable": true
+    },
+    "descriptionWarning": {
+      "type": "string"
     }
   },
   "config": {}

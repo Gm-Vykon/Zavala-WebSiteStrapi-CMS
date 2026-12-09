@@ -1,12 +1,18 @@
 {
   "collectionName": "components_shared_technical_attributes",
   "info": {
-    "displayName": "Technical attribute",
+    "displayName": "Our Capabilities",
     "description": "Technical data shown in the service detail page"
   },
   "attributes": {
-    "label": { "type": "string", "required": true },
-    "value": { "type": "string", "required": true },
-    "order": { "type": "integer", "default": 0 }
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
   }
 }

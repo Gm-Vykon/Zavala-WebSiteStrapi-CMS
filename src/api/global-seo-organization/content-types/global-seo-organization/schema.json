@@ -1,0 +1,55 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_seo_organizations",
+  "info": {
+    "singularName": "global-seo-organization",
+    "pluralName": "global-seo-organizations",
+    "displayName": "Global SEO / Organization"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "alternateName": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "sameAs": {
+      "type": "component",
+      "component": "shared.social-link",
+      "repeatable": true
+    },
+    "telephone": {
+      "type": "string",
+      "regex": "^(?:\\+?52)?\\s?(?:1\\s?)?(?:\\(?\\d{2,3}\\)?[\\s.-]?)\\d{3,4}[\\s.-]?\\d{4}$"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "component",
+      "component": "shared.address",
+      "repeatable": false
+    }
+  }
+}
